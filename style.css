@@ -82,3 +82,6 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-
 @media (max-width: 400px) { .pair { grid-template-columns: minmax(0, 1fr); } }
 .name, .story { white-space: nowrap; }
 @media (max-width: 599px) { .name a { display: none; } }
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.link { padding: 8px 0; border: 0; background: none; color: var(--ink); font: 600 14px var(--display); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }

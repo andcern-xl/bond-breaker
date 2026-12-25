@@ -6,6 +6,11 @@ const plural = (n, w) => `${num(n)} ${w}${n === 1 ? "" : "s"}`;
 const day = (t) => new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(t).replace(",", "");
 const today = () => { const d = new Date(); return iso(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); };
 
+// Filled in when the page opens. The amount left is worked out for today's date.
+const CASPER = { amount: "420,532", start: "2025-06-09", end: "2029-06-09" };
+const isCasper = () => parseAmount($("amount").value) === parseAmount(CASPER.amount) && $("start").value === CASPER.start && $("end").value === CASPER.end;
+let followToday = true; // stays true until someone picks another leaving date
+
 const fields = ["amount", "start", "end", "leaving", "salary", "leave", "other", "raised"];
 
 function error(id, msg) {
@@ -35,6 +40,11 @@ function rows(el, list) {
 }
 
 function render() {
+  const casper = isCasper();
+  $("whose").textContent = casper ? "Casper's bond" : "Your bond";
+  $("swap").textContent = casper ? "Put in yours" : "Show Casper's";
+  $("longer").textContent = casper ? "If he stays longer" : "If you stay longer";
+  $("today").hidden = $("leaving").value === today();
   const amount = parseAmount($("amount").value), start = date("start"), end = date("end"), leaving = date("leaving");
   const amountOk = amount !== null && amount > 0 && amount <= 1e8;
   error("amount", $("amount").value.trim() && !amountOk ? (amount > 1e8 ? "Enter an amount up to 100,000,000." : "Enter an amount above 0, like 50,000.") : "");
@@ -59,7 +69,7 @@ function render() {
 
   const r = calculate({ amount, start, end, leaving, leavePerYear, otherLeave });
   $("owed").textContent = money(r.owed, 2);
-  $("owed-label").textContent = `To pay if you leave on ${day(leaving)}`;
+  $("owed-label").textContent = `To pay if ${casper ? "Casper leaves" : "you leave"} on ${day(leaving)}`;
   $("bar").value = r.servedPct;
   $("served").textContent = r.status === "done" ? "Your bond is over by this date."
     : r.status === "before" ? `Your bond starts on ${day(start)}, so the full amount is due.`
@@ -86,6 +96,26 @@ function render() {
   $("holidays").hidden = r.status === "done" || !r.holidaysMissing;
 }
 
+function fill(values) {
+  for (const id of ["amount", "start", "end"]) $(id).value = values[id];
+  $("raised").value = "";
+}
+function useToday() {
+  followToday = true;
+  $("leaving").value = today();
+  render();
+}
+$("swap").addEventListener("click", () => {
+  const own = isCasper();
+  fill(own ? { amount: "", start: "", end: "" } : CASPER);
+  useToday();
+  if (own) $("amount").focus();
+});
+$("today").addEventListener("click", () => { useToday(); $("leaving").focus(); });
+$("leaving").addEventListener("input", () => { followToday = $("leaving").value === today(); });
+// A tab left open overnight moves on to the new day.
+document.addEventListener("visibilitychange", () => { if (!document.hidden && followToday) useToday(); });
+fill(CASPER);
 $("leaving").value = today();
 for (const id of fields) $(id).addEventListener("input", render);
 for (const id of ["start", "end", "leaving"]) $(id).addEventListener("blur", render);
