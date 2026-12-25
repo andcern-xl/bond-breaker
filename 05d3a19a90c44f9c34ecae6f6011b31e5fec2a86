@@ -1,1 +1,3 @@
 qa-checker: PASS 24 Stripe links match shops, lock and mode switching hold, tests 10/10; 1 medium (shirt copy on visitor form), 4 low
+
+security: PASS no secrets, sinks or new network calls; only new host is buy.stripe.com as plain links; CSP unchanged. Low, already public: 3 older commits carry a personal author email
