@@ -49,9 +49,13 @@ function render() {
   const ready = amountOk && start !== null && end !== null && !order && leaving !== null;
   $("empty").hidden = ready;
   $("result").hidden = !ready;
-  $("fund-empty").hidden = ready;
-  $("fund").hidden = !ready;
-  if (!ready) return;
+  if (!ready) {
+    $("fund-left").textContent = raised ? `${money(raised, 2)} raised` : "S$0 raised";
+    $("fund-bar").value = 0;
+    $("fund-note").textContent = "Fill in your bond above to set the goal.";
+    $("people").hidden = true;
+    return;
+  }
 
   const r = calculate({ amount, start, end, leaving, leavePerYear, otherLeave });
   $("owed").textContent = money(r.owed, 2);

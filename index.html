@@ -10,6 +10,8 @@
 <meta property="og:title" content="Bond Breaker by Agent Casper">
 <meta property="og:description" content="Work out what you'd pay to leave a job or scholarship bond in Singapore on any date.">
 <meta property="og:url" content="https://bondbreaker.agentcasper.work/">
+<meta property="og:image" content="https://bondbreaker.agentcasper.work/images/casper-in-jail.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://bondbreaker.agentcasper.work/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,6 +25,7 @@
   <div class="wrap nav">
     <svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1C6.5 1 2.5 5 2.5 10.5V26l3.2-2.6L9 26l3-2.6L15 26l3.3-2.6L21.5 26V10.5C21.5 5 17.5 1 12 1z" fill="currentColor"/><circle cx="8.8" cy="11" r="1.6" fill="#fff"/><circle cx="15.2" cy="11" r="1.6" fill="#fff"/></svg>
     <span class="name">Bond Breaker <a href="https://agentcasper.work">by Agent Casper</a></span>
+    <a class="story" href="https://agentcasper.work/about#lore">Casper's story</a>
   </div>
 </header>
 <main>
@@ -66,8 +69,12 @@
           </div>
         </details>
       </form>
-      <section class="card" aria-label="Result">
-        <p id="empty">Fill in the amount and all three dates to see what you'd pay.</p>
+      <section class="card pic" aria-label="Result">
+        <img src="images/casper-in-jail.jpg" width="1200" height="900" alt="Casper, a small white ghost in a graduation cap, sitting sadly behind bars in a jail cell">
+        <div id="empty">
+          <h2>Casper has a debt to pay too</h2>
+          <p>Fill in your bond to see what you'd pay. <a href="https://agentcasper.work/about#lore">Read Casper's story</a></p>
+        </div>
         <div id="result" hidden>
           <div aria-live="polite">
             <p id="owed-label"></p>
@@ -81,45 +88,40 @@
             <h2>If you stay longer</h2>
             <dl id="later-rows"></dl>
           </div>
+          <p class="small">This assumes the amount drops evenly every day. Some contracts count full months or years, or add interest, so check yours.</p>
         </div>
       </section>
     </div>
     <h2 class="section" id="raise">Raise the rest</h2>
-    <div class="cols">
-      <section class="card" aria-label="Money raised">
-        <div class="field">
+    <section class="card" aria-label="Money raised">
+      <div class="track">
+        <div>
           <label class="box"><span>Raised so far (S$)</span><input id="raised" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="raised-err"></label>
           <p class="err" id="raised-err"></p>
         </div>
-        <p class="small" id="fund-empty">Your goal shows here once your bond is filled in above.</p>
-        <div id="fund" hidden>
+        <div>
           <p id="fund-left" aria-live="polite"></p>
           <progress id="fund-bar" max="100" value="0" aria-label="Share of the bond raised"></progress>
           <p class="small" id="fund-note"></p>
-          <div id="people" hidden>
-            <h3>People you need</h3>
-            <dl id="people-rows"></dl>
-          </div>
         </div>
-      </section>
-      <section class="card" aria-label="Ways to raise it">
-        <h3>Ways to raise it in Singapore</h3>
-        <ul class="ways">
-          <li><b>Friends and family by <a href="https://www.abs.org.sg/consumer-banking/pay-now" target="_blank" rel="noopener">PayNow</a></b><span>Free, and it goes straight to your bank account.</span></li>
-          <li><b>People overseas by <a href="https://www.paypal.com/sg/digital-wallet/paypal-consumer-fees" target="_blank" rel="noopener">PayPal</a></b><span>For people you know. The sender pays a fee, and you pay one if the currency is converted.</span></li>
-          <li><b>A campaign on <a href="https://give.asia" target="_blank" rel="noopener">GIVE.asia</a></b><span>Ask them first if they'd take a campaign for your own bond.</span></li>
-          <li><b>Your next employer</b><span>Ask if they'd pay some or all of it before you sign. You may have to pay income tax on it.</span></li>
-          <li><b>Your current employer</b><span>Ask if you can pay in instalments. This spreads the cost, it doesn't lower it.</span></li>
-        </ul>
-        <h3>What doesn't work for this</h3>
-        <ul class="ways">
-          <li><b><a href="https://help.kickstarter.com/hc/en-us/articles/115005134333" target="_blank" rel="noopener">Kickstarter</a></b><span>It's for creative projects, not for paying off a bond.</span></li>
-          <li><b><a href="https://support.gofundme.com/hc/en-us/articles/360001972748" target="_blank" rel="noopener">GoFundMe</a></b><span>Singapore isn't on its list of countries where you can start a fundraiser.</span></li>
-        </ul>
-      </section>
-    </div>
+      </div>
+      <div id="people" hidden>
+        <h3>People you need</h3>
+        <dl id="people-rows"></dl>
+      </div>
+    </section>
+    <h2 class="section">Ways to raise it in Singapore</h2>
+    <section class="card" aria-label="Ways to raise it">
+      <ul class="ways">
+        <li><h3>Friends and family</h3><p>Send them your <a href="https://www.abs.org.sg/consumer-banking/pay-now" target="_blank" rel="noopener">PayNow</a>. It's free and goes straight to your bank account.</p></li>
+        <li><h3>People you know overseas</h3><p>Use <a href="https://www.paypal.com/sg/digital-wallet/paypal-consumer-fees" target="_blank" rel="noopener">PayPal</a>. The sender pays a fee, and you pay one if the currency is converted.</p></li>
+        <li><h3>A campaign page</h3><p>Try <a href="https://give.asia" target="_blank" rel="noopener">GIVE.asia</a>. Ask them first if they'd take a campaign for your own bond.</p></li>
+        <li><h3>Your next employer</h3><p>Ask if they'd pay some or all of it before you sign. You may have to pay income tax on it.</p></li>
+        <li><h3>Your current employer</h3><p>Ask if you can pay in instalments. This spreads the cost, it doesn't lower it.</p></li>
+        <li><h3>Not Kickstarter or GoFundMe</h3><p><a href="https://help.kickstarter.com/hc/en-us/articles/115005134333" target="_blank" rel="noopener">Kickstarter</a> is for creative projects. <a href="https://support.gofundme.com/hc/en-us/articles/360001972748" target="_blank" rel="noopener">GoFundMe</a> doesn't take fundraisers from Singapore.</p></li>
+      </ul>
+    </section>
     <div class="notes">
-      <p>This assumes the amount drops evenly every day. Some contracts count full months or years, or add interest, so check yours.</p>
       <p>No money goes through this page. Agent Casper isn't linked to the services listed. Their rules were checked on 26 Dec 2026.</p>
       <p>What you type stays in your browser and is cleared when you close the page.</p>
     </div>
@@ -128,7 +130,7 @@
 <footer>
   <div class="wrap">
     <span>Agent Casper. Practical AI, built around your business.</span>
-    <span>2026 &middot; <a href="https://agentcasper.work/privacy">Privacy</a> &middot; <a href="https://agentcasper.work/terms">Terms</a></span>
+    <span>2026 &middot; <a href="https://agentcasper.work/about#lore">Casper's story</a> &middot; <a href="https://agentcasper.work/privacy">Privacy</a> &middot; <a href="https://agentcasper.work/terms">Terms</a></span>
   </div>
 </footer>
 </body>
