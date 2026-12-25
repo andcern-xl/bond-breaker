@@ -1,0 +1,3 @@
+qa-checker: PASS six fixes and file versioning verified, 10/10 tests; 2 Low
+
+security: PASS no new hosts, sinks, storage or secrets in the change; CSP unchanged
