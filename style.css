@@ -80,3 +80,5 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 @media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); } main { padding: 32px 0 48px; } .card { padding: 22px; } .cols:has(#empty[hidden]) > form { position: static; } .card.pic { padding: 0; } #empty, #result { padding: 20px 22px 22px; } .pic img { height: auto; flex: none; min-height: 0; aspect-ratio: 4/3; } .pic:has(#empty[hidden]) img { aspect-ratio: auto; height: 150px; } .track, .ways { grid-template-columns: minmax(0, 1fr); } .ways { gap: 20px; } #people dl { grid-template-columns: minmax(0, 1fr); gap: 6px; } #people dl div { justify-content: space-between; } .wrap { padding: 0 16px; } }
 @media (max-width: 400px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.name, .story { white-space: nowrap; }
+@media (max-width: 599px) { .name a { display: none; } }
