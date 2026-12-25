@@ -97,5 +97,5 @@ a:focus-visible { border-radius: 4px; }
 .sizes a:hover { background: var(--ink); color: var(--paper); }
 .shirts .small { font-size: 14px; }
 .sizes { align-content: start; }
-@media (max-width: 900px) { .shirts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .shirts li:not(:last-child) { padding-bottom: 28px; } }
-@media (max-width: 480px) { .shirts { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .shirts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .shirts li:nth-child(-n+2) { padding-bottom: 28px; } }
+@media (max-width: 480px) { .shirts { grid-template-columns: minmax(0, 1fr); } .shirts li:not(:last-child) { padding-bottom: 28px; } }

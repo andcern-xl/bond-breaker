@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://inbox.agentcasper.work/shop/raised; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Bond Breaker by Agent Casper</title>
 <meta name="description" content="Work out what you'd pay to leave a job or scholarship bond in Singapore, and track what you raise towards it.">
@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
-<script type="module" src="app.js?v=4"></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script type="module" src="app.js?v=5"></script>
 </head>
 <body>
 <header>
@@ -107,6 +107,7 @@
           <p id="fund-left" aria-live="polite"></p>
           <progress id="fund-bar" max="100" value="0" aria-label="Share of the bond raised"></progress>
           <p class="small" id="fund-note"></p>
+          <p class="small" id="fund-from" hidden>Includes shirts sold since 26 Dec 2026, without postage. It updates by itself.</p>
         </div>
       </div>
       <div id="people" hidden>

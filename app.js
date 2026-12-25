@@ -1,4 +1,4 @@
-import { calculate, funding, parseAmount, parseDate, iso } from "./calc.js?v=4";
+import { calculate, funding, parseAmount, parseDate, iso } from "./calc.js?v=5";
 const $ = (id) => document.getElementById(id);
 const money = (n, dp = 0) => "S$" + n.toLocaleString("en-SG", { minimumFractionDigits: dp, maximumFractionDigits: dp });
 const num = (n) => n.toLocaleString("en-SG");
@@ -7,8 +7,9 @@ const day = (t) => new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "nu
 const today = () => { const d = new Date(); return iso(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); };
 
 // Shown when the page opens, and locked. The amount left is worked out for today's date.
-const CASPER = { amount: "420,532", start: "2025-06-09", end: "2029-06-09", raised: "0" };
+const CASPER = { amount: "420,532", start: "2025-06-09", end: "2029-06-09", raised: "0" }; // raised: money from anything other than shirts
 const BLANK = { amount: "", start: "", end: "", raised: "" };
+let shirts = null; // S$ from shirt sales, once it has loaded
 let casper = true; // false once a visitor puts in their own
 let followToday = true; // stays true until someone picks another leaving date
 
@@ -43,6 +44,7 @@ function rows(el, list) {
 function render() {
   $("whose").textContent = casper ? "Casper's bond" : "Your bond";
   $("swap").textContent = casper ? "Put in yours" : "Show Casper's";
+  $("fund-from").hidden = !casper || shirts === null;
   $("longer").textContent = casper ? "If he stays longer" : "If you stay longer";
   $("today").hidden = $("leaving").value === today();
   const amount = parseAmount($("amount").value), start = date("start"), end = date("end"), leaving = date("leaving");
@@ -98,10 +100,24 @@ function render() {
 
 function fill(values) {
   for (const id of ["amount", "start", "end", "raised"]) $(id).value = values[id];
+  if (casper) showRaised();
   for (const id of ["salary", "leave", "other"]) $(id).value = "";
   for (const id of fields) $(id).disabled = casper;
   $("extra").hidden = casper;
   $("extra").open = false;
+}
+function showRaised() {
+  $("raised").value = (parseAmount(CASPER.raised) + (shirts ?? 0)).toLocaleString("en-SG", { maximumFractionDigits: 2 });
+}
+// The only request the page makes. It sends nothing: it asks for one number, the shirt sales total.
+async function loadShirts() {
+  try {
+    const r = await fetch("https://inbox.agentcasper.work/shop/raised", { credentials: "omit", referrerPolicy: "no-referrer" });
+    const j = await r.json();
+    if (!r.ok || !Number.isFinite(j.sgd) || j.sgd < 0) return;
+    shirts = j.sgd;
+    if (casper) { showRaised(); render(); }
+  } catch { /* the page still works without it */ }
 }
 function useToday() {
   followToday = true;
@@ -132,3 +148,4 @@ for (const id of ["amount", "salary", "raised"]) {
 }
 $("form").addEventListener("submit", (e) => e.preventDefault());
 render();
+loadShirts();
