@@ -1,1 +1,3 @@
 qa-checker: PASS raised bar reads shirt total, worldwide delivery wording fixed
+
+security: PASS one read-only request to one allowed address, number checked before use, no secrets, no dependencies
