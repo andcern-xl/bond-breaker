@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
-<script type="module" src="app.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script type="module" src="app.js?v=4"></script>
 </head>
 <body>
 <header>
@@ -57,10 +57,10 @@
           <p class="err" id="leaving-err"></p>
           <button type="button" id="today" class="link" hidden>Reset to today</button>
         </div>
-        <details>
-          <summary>Add pay and leave</summary>
+        <details id="extra" hidden>
+          <summary>Add salary and time off</summary>
           <div class="field">
-            <label class="box"><span>Monthly pay before CPF (S$)</span><input id="salary" inputmode="decimal" placeholder="5,000" aria-describedby="salary-err"></label>
+            <label class="box"><span>Monthly salary before CPF (S$)</span><input id="salary" inputmode="decimal" placeholder="5,000" aria-describedby="salary-err"></label>
             <p class="err" id="salary-err"></p>
           </div>
           <div class="field">
@@ -114,21 +114,40 @@
         <dl id="people-rows"></dl>
       </div>
     </section>
-    <h2 class="section">Ways to raise it in Singapore</h2>
-    <section class="card" aria-label="Ways to raise it">
-      <ul class="ways">
-        <li><h3>Friends and family</h3><p>Send them your <a href="https://www.abs.org.sg/consumer-banking/pay-now" target="_blank" rel="noopener">PayNow</a>. It's free and goes straight to your bank account.</p></li>
-        <li><h3>People you know overseas</h3><p>Use <a href="https://www.paypal.com/sg/digital-wallet/paypal-consumer-fees" target="_blank" rel="noopener">PayPal</a>. The sender pays a fee, and you pay one if the currency is converted.</p></li>
-        <li><h3>A campaign page</h3><p>Try <a href="https://give.asia" target="_blank" rel="noopener">GIVE.asia</a>. Ask them first if they'd take a campaign for your own bond.</p></li>
-        <li><h3>Your next employer</h3><p>Ask if they'd pay some or all of it before you sign. You may have to pay income tax on it.</p></li>
-        <li><h3>Your current employer</h3><p>Ask if you can pay in instalments. This spreads the cost, it doesn't lower it.</p></li>
-        <li><h3>Not Kickstarter or GoFundMe</h3><p><a href="https://help.kickstarter.com/hc/en-us/articles/115005134333" target="_blank" rel="noopener">Kickstarter</a> is for creative projects. <a href="https://support.gofundme.com/hc/en-us/articles/360001972748" target="_blank" rel="noopener">GoFundMe</a> doesn't take fundraisers from Singapore.</p></li>
+    <h2 class="section" id="shirts">Ways to raise it</h2>
+    <section class="card" aria-label="Shirts">
+      <p class="lead2">Buy a shirt from Casper. Pick your size to pay on Stripe.</p>
+      <ul class="shirts">
+        <li>
+          <img src="images/tee-bonfire.jpg" width="640" height="640" loading="lazy" alt="Back of the black Occasional Bonfire Tee: ghosts and people around a fire, in orange and white">
+          <h3>The Occasional Bonfire Tee</h3>
+          <p>Black, US$50</p>
+          <div class="sizes"><a href="https://buy.stripe.com/5kQdRabOi4z3gWs4L43ks0Y" target="_blank" rel="noopener" aria-label="Buy The Occasional Bonfire Tee, black, size S">S</a><a href="https://buy.stripe.com/fZu3cw6tYc1vdKgelE3ks0Z" target="_blank" rel="noopener" aria-label="Buy The Occasional Bonfire Tee, black, size M">M</a><a href="https://buy.stripe.com/6oUaEYcSme9DgWsgtM3ks10" target="_blank" rel="noopener" aria-label="Buy The Occasional Bonfire Tee, black, size L">L</a><a href="https://buy.stripe.com/28E5kEaKe0iN0Xu6Tc3ks11" target="_blank" rel="noopener" aria-label="Buy The Occasional Bonfire Tee, black, size XL">XL</a></div>
+          <p class="small">Pickup at an event you have a ticket for.</p>
+        </li>
+        <li>
+          <img src="images/tee-casper.jpg" width="640" height="640" loading="lazy" alt="Back of the black Agent Casper Tee: a white ghost above the words Agent Casper">
+          <h3>Agent Casper Tee</h3>
+          <p>Black, US$50</p>
+          <div class="sizes"><a href="https://buy.stripe.com/aFafZi5pUfdH9u0gtM3ks03" target="_blank" rel="noopener" aria-label="Buy Agent Casper Tee, black, size S">S</a><a href="https://buy.stripe.com/aFa00k7y22qV8pW2CW3ks04" target="_blank" rel="noopener" aria-label="Buy Agent Casper Tee, black, size M">M</a><a href="https://buy.stripe.com/3cIbJ28C6fdHcGc0uO3ks05" target="_blank" rel="noopener" aria-label="Buy Agent Casper Tee, black, size L">L</a><a href="https://buy.stripe.com/6oU5kEg4yc1vfSo91k3ks06" target="_blank" rel="noopener" aria-label="Buy Agent Casper Tee, black, size XL">XL</a></div>
+          <p class="small">Self collection in Singapore.</p>
+        </li>
+        <li>
+          <img src="images/jersey-black.jpg" width="640" height="640" loading="lazy" alt="Back of the black Formerly Casper Jersey, number 26">
+          <h3>Formerly Casper Jersey</h3>
+          <p>Black, US$25.99</p>
+          <div class="sizes"><a href="https://buy.stripe.com/3cI5kEf0u8Pj49G4L43ks0V" target="_blank" rel="noopener" aria-label="Buy Formerly Casper Jersey, black, size XS">XS</a><a href="https://buy.stripe.com/28E5kEf0u2qV9u05P83ks0z" target="_blank" rel="noopener" aria-label="Buy Formerly Casper Jersey, black, size S">S</a><a href="https://buy.stripe.com/bJe9AUcSmaXr9u0a5o3ks0A" target="_blank" rel="noopener" aria-label="Buy Formerly Casper Jersey, black, size M">M</a><a href="https://buy.stripe.com/8x2aEY6tYe9DgWs2CW3ks0B" target="_blank" rel="noopener" aria-label="Buy Formerly Casper Jersey, black, size L">L</a><a href="https://buy.stripe.com/cNi3cw6tYe9D0XuelE3ks0C" target="_blank" rel="noopener" aria-label="Buy Formerly Casper Jersey, black, size XL">XL</a><a href="https://buy.stripe.com/28E9AU6tY4z3cGc91k3ks0D" target="_blank" rel="noopener" aria-label="Buy Formerly Casper Jersey, black, size 2XL">2XL</a><a href="https://buy.stripe.com/4gMfZi5pU3uZbC8fpI3ks0E" target="_blank" rel="noopener" aria-label="Buy Formerly Casper Jersey, black, size 3XL">3XL</a><a href="https://buy.stripe.com/4gMfZidWq6HbfSo6Tc3ks0F" target="_blank" rel="noopener" aria-label="Buy Formerly Casper Jersey, black, size 4XL">4XL</a></div>
+          <p class="small">Self collection in Singapore.</p>
+        </li>
+        <li>
+          <img src="images/jersey-pink.jpg" width="640" height="640" loading="lazy" alt="Back of the pink Formerly Casper Jersey, number 26">
+          <h3>Formerly Casper Jersey</h3>
+          <p>Pink, US$25.99</p>
+          <div class="sizes"><a href="https://buy.stripe.com/14AbJ29GaaXreOk91k3ks0W" target="_blank" rel="noopener" aria-label="Buy Formerly Casper Jersey, pink, size XS">XS</a><a href="https://buy.stripe.com/9B6eVe8C6e9D49G5P83ks0I" target="_blank" rel="noopener" aria-label="Buy Formerly Casper Jersey, pink, size S">S</a><a href="https://buy.stripe.com/28EfZi8C65D77lS3H03ks0J" target="_blank" rel="noopener" aria-label="Buy Formerly Casper Jersey, pink, size M">M</a><a href="https://buy.stripe.com/cNi8wQg4ye9DgWsgtM3ks0K" target="_blank" rel="noopener" aria-label="Buy Formerly Casper Jersey, pink, size L">L</a><a href="https://buy.stripe.com/cNifZi6tYc1vay4fpI3ks0L" target="_blank" rel="noopener" aria-label="Buy Formerly Casper Jersey, pink, size XL">XL</a><a href="https://buy.stripe.com/9B6bJ28C63uZ0Xua5o3ks0M" target="_blank" rel="noopener" aria-label="Buy Formerly Casper Jersey, pink, size 2XL">2XL</a><a href="https://buy.stripe.com/7sY3cw3hMe9D7lSelE3ks0N" target="_blank" rel="noopener" aria-label="Buy Formerly Casper Jersey, pink, size 3XL">3XL</a><a href="https://buy.stripe.com/14A5kEbOighLgWs91k3ks0O" target="_blank" rel="noopener" aria-label="Buy Formerly Casper Jersey, pink, size 4XL">4XL</a></div>
+          <p class="small">Self collection in Singapore.</p>
+        </li>
       </ul>
     </section>
-    <div class="notes">
-      <p>No money goes through this page. Agent Casper isn't linked to the services listed. Their rules were checked on 26 Dec 2026.</p>
-      <p>What you type stays in your browser and is cleared when you close the page.</p>
-    </div>
   </div>
 </main>
 <footer>

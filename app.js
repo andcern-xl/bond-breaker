@@ -1,4 +1,4 @@
-import { calculate, funding, parseAmount, parseDate, iso } from "./calc.js?v=3";
+import { calculate, funding, parseAmount, parseDate, iso } from "./calc.js?v=4";
 const $ = (id) => document.getElementById(id);
 const money = (n, dp = 0) => "S$" + n.toLocaleString("en-SG", { minimumFractionDigits: dp, maximumFractionDigits: dp });
 const num = (n) => n.toLocaleString("en-SG");
@@ -6,9 +6,10 @@ const plural = (n, w) => `${num(n)} ${w}${n === 1 ? "" : "s"}`;
 const day = (t) => new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(t).replace(",", "");
 const today = () => { const d = new Date(); return iso(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); };
 
-// Filled in when the page opens. The amount left is worked out for today's date.
-const CASPER = { amount: "420,532", start: "2025-06-09", end: "2029-06-09" };
-const isCasper = () => parseAmount($("amount").value) === parseAmount(CASPER.amount) && $("start").value === CASPER.start && $("end").value === CASPER.end;
+// Shown when the page opens, and locked. The amount left is worked out for today's date.
+const CASPER = { amount: "420,532", start: "2025-06-09", end: "2029-06-09", raised: "0" };
+const BLANK = { amount: "", start: "", end: "", raised: "" };
+let casper = true; // false once a visitor puts in their own
 let followToday = true; // stays true until someone picks another leaving date
 
 const fields = ["amount", "start", "end", "leaving", "salary", "leave", "other", "raised"];
@@ -40,7 +41,6 @@ function rows(el, list) {
 }
 
 function render() {
-  const casper = isCasper();
   $("whose").textContent = casper ? "Casper's bond" : "Your bond";
   $("swap").textContent = casper ? "Put in yours" : "Show Casper's";
   $("longer").textContent = casper ? "If he stays longer" : "If you stay longer";
@@ -50,7 +50,7 @@ function render() {
   error("amount", $("amount").value.trim() && !amountOk ? (amount > 1e8 ? "Enter an amount up to 100,000,000." : "Enter an amount above 0, like 50,000.") : "");
   const order = start !== null && end !== null && end <= start;
   if (order) error("end", "The end date has to be after the start date.");
-  const salary = optional("salary", 1e7, "Enter your monthly pay, like 5,000.");
+  const salary = optional("salary", 1e7, "Enter your monthly salary, like 5,000.");
   const leavePerYear = optional("leave", 365, "Enter a number from 0 to 365.");
   const otherLeave = Math.round(optional("other", 5000, "Enter a number of days."));
 
@@ -87,8 +87,8 @@ function render() {
   if (r.status !== "done") {
     const t = [[r.left.years, "year"], [r.left.months, "month"], [r.left.days, "day"]].filter(([n]) => n).map(([n, w]) => plural(n, w)).join(", ");
     list.push(["Time left", t], ["Total days left", num(r.daysLeft)], ["Drops each day by", money(r.perDay, 2)], ["Working days left (Mon to Fri)", num(r.workingDays)]);
-    if (r.leave) list.push(["Working days left after leave", num(r.afterLeave)]);
-    if (salary) list.push(["Months of your pay", (r.owed / salary).toFixed(1)]);
+    if (r.leave) list.push(["Working days left after time off", num(r.afterLeave)]);
+    if (salary) list.push(["Months of salary", (r.owed / salary).toFixed(1)]);
   }
   rows($("facts"), list);
   $("later").hidden = !r.later.length;
@@ -97,8 +97,11 @@ function render() {
 }
 
 function fill(values) {
-  for (const id of ["amount", "start", "end"]) $(id).value = values[id];
-  for (const id of ["raised", "salary", "leave", "other"]) $(id).value = "";
+  for (const id of ["amount", "start", "end", "raised"]) $(id).value = values[id];
+  for (const id of ["salary", "leave", "other"]) $(id).value = "";
+  for (const id of fields) $(id).disabled = casper;
+  $("extra").hidden = casper;
+  $("extra").open = false;
 }
 function useToday() {
   followToday = true;
@@ -106,10 +109,10 @@ function useToday() {
   render();
 }
 $("swap").addEventListener("click", () => {
-  const own = isCasper();
-  fill(own ? { amount: "", start: "", end: "" } : CASPER);
+  casper = !casper;
+  fill(casper ? CASPER : BLANK);
   useToday();
-  if (own) $("amount").focus();
+  if (!casper) $("amount").focus();
 });
 $("today").addEventListener("click", () => { useToday(); $("leaving").focus(); });
 $("leaving").addEventListener("input", () => { followToday = $("leaving").value === today(); });
