@@ -1,0 +1,83 @@
+import { calculate, parseAmount, parseDate, iso } from "./calc.js";
+const $ = (id) => document.getElementById(id);
+const money = (n, dp = 0) => "S$" + n.toLocaleString("en-SG", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+const num = (n) => n.toLocaleString("en-SG");
+const plural = (n, w) => `${num(n)} ${w}${n === 1 ? "" : "s"}`;
+const day = (t) => new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(t).replace(",", "");
+const today = () => { const d = new Date(); return iso(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); };
+
+const fields = ["amount", "start", "end", "leaving", "salary", "leave", "other"];
+
+function error(id, msg) {
+  $(id + "-err").textContent = msg;
+  $(id).setAttribute("aria-invalid", msg ? "true" : "false");
+}
+// Reads a date. The range error waits until you leave the field, so it does not show while you type the year.
+function date(id) {
+  const t = parseDate($(id).value);
+  const bad = $(id).value !== "" && t === null && document.activeElement !== $(id);
+  error(id, bad ? "Enter a date from 1990 to 2100." : "");
+  return t;
+}
+// Reads an optional number: blank is 0, a bad value shows an error and counts as 0.
+function optional(id, max, msg) {
+  const raw = $(id).value.trim(), n = parseAmount(raw);
+  const bad = raw !== "" && (n === null || n > max);
+  error(id, bad ? msg : "");
+  return bad || n === null ? 0 : n;
+}
+function rows(el, list) {
+  el.replaceChildren(...list.map(([k, v]) => {
+    const row = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = k; dd.textContent = v; row.append(dt, dd);
+    return row;
+  }));
+}
+
+function render() {
+  const amount = parseAmount($("amount").value), start = date("start"), end = date("end"), leaving = date("leaving");
+  const amountOk = amount !== null && amount > 0 && amount <= 1e8;
+  error("amount", $("amount").value.trim() && !amountOk ? (amount > 1e8 ? "Enter an amount up to 100,000,000." : "Enter an amount above 0, like 50,000.") : "");
+  const order = start !== null && end !== null && end <= start;
+  if (order) error("end", "The end date has to be after the start date.");
+  const salary = optional("salary", 1e7, "Enter your monthly pay, like 5,000.");
+  const leavePerYear = optional("leave", 365, "Enter a number from 0 to 365.");
+  const otherLeave = Math.round(optional("other", 5000, "Enter a number of days."));
+
+  const ready = amountOk && start !== null && end !== null && !order && leaving !== null;
+  $("empty").hidden = ready;
+  $("result").hidden = !ready;
+  if (!ready) return;
+
+  const r = calculate({ amount, start, end, leaving, leavePerYear, otherLeave });
+  $("owed").textContent = money(r.owed, 2);
+  $("owed-label").textContent = `To pay if you leave on ${day(leaving)}`;
+  $("bar").value = r.servedPct;
+  $("served").textContent = r.status === "done" ? "Your bond is over by this date."
+    : r.status === "before" ? `Your bond starts on ${day(start)}, so the full amount is due.`
+    : `${Math.min(99.9, r.servedPct).toFixed(1)}% served`;
+
+  const list = [];
+  if (r.status !== "done") {
+    const t = [[r.left.years, "year"], [r.left.months, "month"], [r.left.days, "day"]].filter(([n]) => n).map(([n, w]) => plural(n, w)).join(", ");
+    list.push(["Time left", t], ["Total days left", num(r.daysLeft)], ["Drops each day by", money(r.perDay, 2)], ["Working days left (Mon to Fri)", num(r.workingDays)]);
+    if (r.leave) list.push(["Working days left after leave", num(r.afterLeave)]);
+    if (salary) list.push(["Months of your pay", (r.owed / salary).toFixed(1)]);
+  }
+  rows($("facts"), list);
+  $("later").hidden = !r.later.length;
+  rows($("later-rows"), r.later.map((x) => [`${x.months} months later, ${day(x.date)}`, money(x.owed, 2)]));
+  $("holidays").hidden = r.status === "done" || !r.holidaysMissing;
+}
+
+$("leaving").value = today();
+for (const id of fields) $(id).addEventListener("input", render);
+for (const id of ["start", "end", "leaving"]) $(id).addEventListener("blur", render);
+for (const id of ["amount", "salary"]) {
+  $(id).addEventListener("blur", () => {
+    const n = parseAmount($(id).value);
+    if (n !== null) $(id).value = n.toLocaleString("en-SG", { maximumFractionDigits: 2 });
+  });
+}
+$("form").addEventListener("submit", (e) => e.preventDefault());
+render();

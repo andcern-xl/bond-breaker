@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Bond Breaker by Agent Casper</title>
+<meta name="description" content="Work out what you'd pay to leave a job or scholarship bond in Singapore on any date.">
+<meta property="og:title" content="Bond Breaker by Agent Casper">
+<meta property="og:description" content="Work out what you'd pay to leave a job or scholarship bond in Singapore on any date.">
+<meta property="og:url" content="https://bond.agentcasper.work/">
+<link rel="canonical" href="https://bond.agentcasper.work/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1C6.5 1 2.5 5 2.5 10.5V26l3.2-2.6L9 26l3-2.6L15 26l3.3-2.6L21.5 26V10.5C21.5 5 17.5 1 12 1z" fill="currentColor"/><circle cx="8.8" cy="11" r="1.6" fill="#fff"/><circle cx="15.2" cy="11" r="1.6" fill="#fff"/></svg>
+    <span class="name">Bond Breaker <a href="https://agentcasper.work">by Agent Casper</a></span>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h1>What it costs to leave your bond</h1>
+    <p class="lead">For job and scholarship bonds in Singapore. Enter the amount and dates from your contract.</p>
+    <div class="cols">
+      <form class="card" id="form" autocomplete="off" novalidate>
+        <h2>Your bond</h2>
+        <div class="field">
+          <label class="box"><span>Bond amount (S$)</span><input id="amount" inputmode="decimal" placeholder="50,000" aria-describedby="amount-err"></label>
+          <p class="err" id="amount-err"></p>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label class="box"><span>Start date</span><input id="start" type="date" min="1990-01-01" max="2100-12-31" aria-describedby="start-err"></label>
+            <p class="err" id="start-err"></p>
+          </div>
+          <div class="field">
+            <label class="box"><span>End date</span><input id="end" type="date" min="1990-01-01" max="2100-12-31" aria-describedby="end-err"></label>
+            <p class="err" id="end-err"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label class="box"><span>Leaving on</span><input id="leaving" type="date" min="1990-01-01" max="2100-12-31" aria-describedby="leaving-err"></label>
+          <p class="err" id="leaving-err"></p>
+        </div>
+        <details>
+          <summary>Add pay and leave</summary>
+          <div class="field">
+            <label class="box"><span>Monthly pay before CPF (S$)</span><input id="salary" inputmode="decimal" placeholder="5,000" aria-describedby="salary-err"></label>
+            <p class="err" id="salary-err"></p>
+          </div>
+          <div class="field">
+            <label class="box"><span>Annual leave (days a year)</span><input id="leave" inputmode="decimal" placeholder="21" aria-describedby="leave-err"></label>
+            <p class="err" id="leave-err"></p>
+          </div>
+          <div class="field">
+            <label class="box"><span>Other leave before the bond ends (working days)</span><input id="other" inputmode="numeric" placeholder="Parental leave, for example" aria-describedby="other-err"></label>
+            <p class="err" id="other-err"></p>
+          </div>
+        </details>
+      </form>
+      <section class="card" aria-label="Result">
+        <p id="empty">Fill in the amount and all three dates to see what you'd pay.</p>
+        <div id="result" hidden>
+          <div aria-live="polite">
+            <p id="owed-label"></p>
+            <p id="owed"></p>
+          </div>
+          <progress id="bar" max="100" value="0" aria-label="Share of the bond served"></progress>
+          <p id="served"></p>
+          <dl id="facts"></dl>
+          <p class="small" id="holidays" hidden>Public holidays are only taken out for 2025 to 2027, the years on the Ministry of Manpower's page.</p>
+          <div id="later" hidden>
+            <h2>If you stay longer</h2>
+            <dl id="later-rows"></dl>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="notes">
+      <p>This assumes the amount drops evenly every day. Some contracts count full months or years, or add interest, so check yours.</p>
+      <p>What you type stays in your browser and is cleared when you close the page.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Agent Casper. Practical AI, built around your business.</span>
+    <span>2026 &middot; <a href="https://agentcasper.work/privacy">Privacy</a> &middot; <a href="https://agentcasper.work/terms">Terms</a></span>
+  </div>
+</footer>
+</body>
+</html>
