@@ -1,0 +1,1 @@
+qa-checker: PASS 24 shirt links match new.json, wording and layout ok at 320-1280px, npm test 10/10; 1 low
