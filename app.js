@@ -1,4 +1,4 @@
-import { calculate, parseAmount, parseDate, iso } from "./calc.js";
+import { calculate, funding, parseAmount, parseDate, iso } from "./calc.js";
 const $ = (id) => document.getElementById(id);
 const money = (n, dp = 0) => "S$" + n.toLocaleString("en-SG", { minimumFractionDigits: dp, maximumFractionDigits: dp });
 const num = (n) => n.toLocaleString("en-SG");
@@ -6,7 +6,7 @@ const plural = (n, w) => `${num(n)} ${w}${n === 1 ? "" : "s"}`;
 const day = (t) => new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(t).replace(",", "");
 const today = () => { const d = new Date(); return iso(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); };
 
-const fields = ["amount", "start", "end", "leaving", "salary", "leave", "other"];
+const fields = ["amount", "start", "end", "leaving", "salary", "leave", "other", "raised"];
 
 function error(id, msg) {
   $(id + "-err").textContent = msg;
@@ -44,9 +44,13 @@ function render() {
   const leavePerYear = optional("leave", 365, "Enter a number from 0 to 365.");
   const otherLeave = Math.round(optional("other", 5000, "Enter a number of days."));
 
+  const raised = optional("raised", 1e8, "Enter the amount raised so far, like 2,000.");
+
   const ready = amountOk && start !== null && end !== null && !order && leaving !== null;
   $("empty").hidden = ready;
   $("result").hidden = !ready;
+  $("fund-empty").hidden = ready;
+  $("fund").hidden = !ready;
   if (!ready) return;
 
   const r = calculate({ amount, start, end, leaving, leavePerYear, otherLeave });
@@ -56,6 +60,14 @@ function render() {
   $("served").textContent = r.status === "done" ? "Your bond is over by this date."
     : r.status === "before" ? `Your bond starts on ${day(start)}, so the full amount is due.`
     : `${Math.min(99.9, r.servedPct).toFixed(1)}% served`;
+
+  const f = funding(r.owed, raised);
+  $("fund-left").textContent = f.left ? `${money(f.left, 2)} to go` : "Nothing left to raise";
+  $("fund-bar").value = f.pct;
+  $("fund-note").textContent = r.owed === 0 ? "There is nothing to pay on this date."
+    : `${money(raised, 2)} raised of ${money(r.owed, 2)} (${f.pct.toFixed(1)}%)` + (f.extra ? `, ${money(f.extra, 2)} more than you need` : "");
+  $("people").hidden = !f.left;
+  rows($("people-rows"), f.people.map((p) => [`${money(p.each)} each`, plural(p.count, "person").replace("persons", "people")]));
 
   const list = [];
   if (r.status !== "done") {
@@ -73,7 +85,7 @@ function render() {
 $("leaving").value = today();
 for (const id of fields) $(id).addEventListener("input", render);
 for (const id of ["start", "end", "leaving"]) $(id).addEventListener("blur", render);
-for (const id of ["amount", "salary"]) {
+for (const id of ["amount", "salary", "raised"]) {
   $(id).addEventListener("blur", () => {
     const n = parseAmount($(id).value);
     if (n !== null) $(id).value = n.toLocaleString("en-SG", { maximumFractionDigits: 2 });

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { calculate, parseAmount, parseDate, timeBetween, workingDays, addMonths, iso } from "./calc.js";
+import { calculate, funding, parseAmount, parseDate, timeBetween, workingDays, addMonths, iso } from "./calc.js";
 const d = parseDate;
 const base = { amount: 100000, start: d("2025-01-01"), end: d("2029-01-01") };
 
@@ -43,4 +43,12 @@ test("input parsing", () => {
   assert.equal(parseAmount("S$50,000"), 50000);
   for (const x of ["", "abc", "-5", "1e9", "1.2.3", "."]) assert.equal(parseAmount(x), null);
   for (const x of ["", "2027-02-30", "0202-01-01"]) assert.equal(parseDate(x), null);
+});
+test("money raised", () => {
+  const f = funding(30246.58, 5000);
+  assert.equal(f.left, 25246.58); assert.equal(f.extra, 0); assert.ok(Math.abs(f.pct - 16.53) < 0.01);
+  assert.deepEqual(f.people.map((p) => p.count), [505, 253, 51]);
+  assert.equal(funding(1000, 999.99).pct, 99.9);
+  assert.deepEqual([funding(1000, 1200).left, funding(1000, 1200).extra, funding(1000, 1200).pct], [0, 200, 100]);
+  assert.equal(funding(0, 0).pct, 100);
 });

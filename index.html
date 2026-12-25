@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Bond Breaker by Agent Casper</title>
-<meta name="description" content="Work out what you'd pay to leave a job or scholarship bond in Singapore on any date.">
+<meta name="description" content="Work out what you'd pay to leave a job or scholarship bond in Singapore, and track what you raise towards it.">
 <meta property="og:title" content="Bond Breaker by Agent Casper">
 <meta property="og:description" content="Work out what you'd pay to leave a job or scholarship bond in Singapore on any date.">
-<meta property="og:url" content="https://bond.agentcasper.work/">
-<link rel="canonical" href="https://bond.agentcasper.work/">
+<meta property="og:url" content="https://bondbreaker.agentcasper.work/">
+<link rel="canonical" href="https://bondbreaker.agentcasper.work/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,8 +84,43 @@
         </div>
       </section>
     </div>
+    <h2 class="section" id="raise">Raise the rest</h2>
+    <div class="cols">
+      <section class="card" aria-label="Money raised">
+        <div class="field">
+          <label class="box"><span>Raised so far (S$)</span><input id="raised" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="raised-err"></label>
+          <p class="err" id="raised-err"></p>
+        </div>
+        <p class="small" id="fund-empty">Your goal shows here once your bond is filled in above.</p>
+        <div id="fund" hidden>
+          <p id="fund-left" aria-live="polite"></p>
+          <progress id="fund-bar" max="100" value="0" aria-label="Share of the bond raised"></progress>
+          <p class="small" id="fund-note"></p>
+          <div id="people" hidden>
+            <h3>People you need</h3>
+            <dl id="people-rows"></dl>
+          </div>
+        </div>
+      </section>
+      <section class="card" aria-label="Ways to raise it">
+        <h3>Ways to raise it in Singapore</h3>
+        <ul class="ways">
+          <li><b>Friends and family by <a href="https://www.abs.org.sg/consumer-banking/pay-now" target="_blank" rel="noopener">PayNow</a></b><span>Free, and it goes straight to your bank account.</span></li>
+          <li><b>People overseas by <a href="https://www.paypal.com/sg/digital-wallet/paypal-consumer-fees" target="_blank" rel="noopener">PayPal</a></b><span>For people you know. The sender pays a fee, and you pay one if the currency is converted.</span></li>
+          <li><b>A campaign on <a href="https://give.asia" target="_blank" rel="noopener">GIVE.asia</a></b><span>Ask them first if they'd take a campaign for your own bond.</span></li>
+          <li><b>Your next employer</b><span>Ask if they'd pay some or all of it before you sign. You may have to pay income tax on it.</span></li>
+          <li><b>Your current employer</b><span>Ask if you can pay in instalments. This spreads the cost, it doesn't lower it.</span></li>
+        </ul>
+        <h3>What doesn't work for this</h3>
+        <ul class="ways">
+          <li><b><a href="https://help.kickstarter.com/hc/en-us/articles/115005134333" target="_blank" rel="noopener">Kickstarter</a></b><span>It's for creative projects, not for paying off a bond.</span></li>
+          <li><b><a href="https://support.gofundme.com/hc/en-us/articles/360001972748" target="_blank" rel="noopener">GoFundMe</a></b><span>Singapore isn't on its list of countries where you can start a fundraiser.</span></li>
+        </ul>
+      </section>
+    </div>
     <div class="notes">
       <p>This assumes the amount drops evenly every day. Some contracts count full months or years, or add interest, so check yours.</p>
+      <p>No money goes through this page. Agent Casper isn't linked to the services listed. Their rules were checked on 26 Dec 2026.</p>
       <p>What you type stays in your browser and is cleared when you close the page.</p>
     </div>
   </div>

@@ -53,6 +53,18 @@ export function owedOn(amount, start, end, date) {
   return amount * share;
 }
 
+// How far the money raised goes towards what is owed. Amounts are in whole cents, so nothing is lost to rounding.
+export function funding(owed, raised) {
+  const goal = Math.round(owed * 100), got = Math.round(raised * 100);
+  const left = Math.max(0, goal - got);
+  return {
+    left: left / 100,
+    extra: Math.max(0, got - goal) / 100,
+    pct: goal === 0 ? 100 : left === 0 ? 100 : Math.min(99.9, (got / goal) * 100),
+    people: [50, 100, 500].map((each) => ({ each, count: Math.ceil(left / (each * 100)) })),
+  };
+}
+
 export function calculate({ amount, start, end, leaving, leavePerYear = 0, otherLeave = 0 }) {
   const total = Math.round((end - start) / DAY);
   const from = Math.max(start, leaving);
