@@ -1,4 +1,4 @@
-import { calculate, funding, parseAmount, parseDate, iso } from "./calc.js";
+import { calculate, funding, parseAmount, parseDate, iso } from "./calc.js?v=3";
 const $ = (id) => document.getElementById(id);
 const money = (n, dp = 0) => "S$" + n.toLocaleString("en-SG", { minimumFractionDigits: dp, maximumFractionDigits: dp });
 const num = (n) => n.toLocaleString("en-SG");
@@ -71,8 +71,8 @@ function render() {
   $("owed").textContent = money(r.owed, 2);
   $("owed-label").textContent = `To pay if ${casper ? "Casper leaves" : "you leave"} on ${day(leaving)}`;
   $("bar").value = r.servedPct;
-  $("served").textContent = r.status === "done" ? "Your bond is over by this date."
-    : r.status === "before" ? `Your bond starts on ${day(start)}, so the full amount is due.`
+  $("served").textContent = r.status === "done" ? `${casper ? "Casper's" : "Your"} bond is over by this date.`
+    : r.status === "before" ? `${casper ? "Casper's" : "Your"} bond starts on ${day(start)}, so the full amount is due.`
     : `${Math.min(99.9, r.servedPct).toFixed(1)}% served`;
 
   const f = funding(r.owed, raised);
@@ -98,7 +98,7 @@ function render() {
 
 function fill(values) {
   for (const id of ["amount", "start", "end"]) $(id).value = values[id];
-  $("raised").value = "";
+  for (const id of ["raised", "salary", "leave", "other"]) $(id).value = "";
 }
 function useToday() {
   followToday = true;
@@ -114,7 +114,9 @@ $("swap").addEventListener("click", () => {
 $("today").addEventListener("click", () => { useToday(); $("leaving").focus(); });
 $("leaving").addEventListener("input", () => { followToday = $("leaving").value === today(); });
 // A tab left open overnight moves on to the new day.
-document.addEventListener("visibilitychange", () => { if (!document.hidden && followToday) useToday(); });
+const newDay = () => { if (followToday && $("leaving").value !== today() && document.activeElement !== $("leaving")) useToday(); };
+document.addEventListener("visibilitychange", newDay);
+setInterval(newDay, 60000);
 fill(CASPER);
 $("leaving").value = today();
 for (const id of fields) $(id).addEventListener("input", render);

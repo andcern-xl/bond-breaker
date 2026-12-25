@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { calculate, funding, parseAmount, parseDate, timeBetween, workingDays, addMonths, iso } from "./calc.js";
 const d = parseDate;
 const base = { amount: 100000, start: d("2025-01-01"), end: d("2029-01-01") };
@@ -51,4 +52,8 @@ test("money raised", () => {
   assert.equal(funding(1000, 999.99).pct, 99.9);
   assert.deepEqual([funding(1000, 1200).left, funding(1000, 1200).extra, funding(1000, 1200).pct], [0, 200, 100]);
   assert.equal(funding(0, 0).pct, 100);
+});
+test("the file version is the same everywhere", () => {
+  const v = (readFileSync("index.html", "utf8") + readFileSync("app.js", "utf8")).match(/\.(?:css|js)\?v=\d+/g).map((x) => x.split("=")[1]);
+  assert.equal(v.length, 3); assert.equal(new Set(v).size, 1);
 });

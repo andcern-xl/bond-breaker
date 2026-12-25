@@ -9,3 +9,4 @@ Public calculator at bondbreaker.agentcasper.work: what is left to pay on a job 
 - What people type is never sent or stored. The Content-Security-Policy in `index.html` blocks outgoing requests; keep `connect-src 'none'`.
 - Run: `python3 -m http.server 8090`, then open http://localhost:8090.
 - "Raise the rest" is a tracker only: no money, accounts or saved data. Each way on the list was checked on the provider's own pages on 26 Dec 2026. Check again before changing a line, and don't say a permit is or isn't needed.
+- Browsers keep files for 10 minutes. When `style.css`, `app.js` or `calc.js` changes, raise the `?v=` number in `index.html` (2 places) and in the import at the top of `app.js`, all to the same number.
