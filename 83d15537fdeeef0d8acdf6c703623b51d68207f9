@@ -1,3 +1,5 @@
 qa-checker: PASS no High; 1 Medium (Your/Casper wording), 5 Low; PayPal, GoFundMe and GIVE.asia pages returned 403 to the checker
 
 security: PASS no dependencies, no network or storage calls, CSP blocks requests, noreply author; bond figures approved for publishing by the owner 26 Dec 2026
+
+note: verdicts above ran on 2e41ace; same files, only the author email in older commits was rewritten
