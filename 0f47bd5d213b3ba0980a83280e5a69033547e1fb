@@ -1,3 +1,5 @@
 qa-checker: PASS 24 shirt links match new.json, wording and layout ok at 320-1280px, npm test 10/10; 1 low
 
 security: PASS only change is 24 buy.stripe.com links and wording; every link checked on Stripe (product, size, price, delivery); no secrets, CSP unchanged. 1 medium: privacy page does not mention shirt buyers' delivery addresses (already true of the existing shop)
+
+note: verdicts above ran on f6b168c; same files, only the author email in older commits was rewritten
